@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spacify - AI-Powered Room Design</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Spacify</h1>
+            <p>Transform your floor plans into interactive 3D spaces with AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: Upload and Reference -->
+            <div class="left-panel">
+                <div class="upload-section" id="uploadSection">
+                    <h2>Upload Floor Plan</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & drop floor plan image here</p>
+                        <p class="upload-hint">or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    <button class="btn btn-primary" id="analyzeBtn" disabled>Analyze Floor Plan</button>
+                </div>
+
+                <div class="reference-section" id="referenceSection" style="display: none;">
+                    <h3>Uploaded Floor Plan</h3>
+                    <img id="referenceImage" alt="Floor plan reference">
+                    <button class="btn btn-secondary" id="resetBtn">Upload New Plan</button>
+                </div>
+
+                <div class="legend-section" id="legendSection" style="display: none;">
+                    <h3>Scene Info</h3>
+                    <div id="sceneInfo"></div>
+                </div>
+            </div>
+
+            <!-- Center Panel: 3D Canvas -->
+            <div class="center-panel">
+                <div class="canvas-container">
+                    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+                        <div class="spinner"></div>
+                        <p id="loadingText">Processing...</p>
+                    </div>
+                    <canvas id="canvas3d"></canvas>
+                    <div class="canvas-controls">
+                        <p>Left click + drag to rotate • Right click + drag to pan • Scroll to zoom</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Chat Interface -->
+            <div class="right-panel">
+                <div class="chat-section">
+                    <h2>Design Assistant</h2>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant-message">
+                            <p>Upload a floor plan to get started. Once analyzed, you can chat with me to modify the room layout.</p>
+                            <p class="message-examples">Try commands like:</p>
+                            <ul class="message-examples">
+                                <li>"Move the sofa to the left wall"</li>
+                                <li>"Add a plant in the corner"</li>
+                                <li>"Make the bed blue"</li>
+                                <li>"Rotate the desk 90 degrees"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            placeholder="Type your design command..." 
+                            disabled
+                        >
+                        <button id="sendBtn" class="btn btn-primary" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
