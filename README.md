@@ -2,6 +2,37 @@
 
 A web application that transforms 2D floor plan images into interactive 3D room layouts using OpenAI's Vision and GPT-4 APIs. Chat with AI to modify furniture placement in real-time!
 
+## ⚡ Quick Start
+
+```bash
+# 1. Clone and navigate to the project
+cd spacify1
+
+# 2. Create .env file in backend folder with your OpenAI API key
+# backend/.env
+OPENAI_API_KEY=your_openai_api_key_here
+FLASK_ENV=development
+
+# 3. Install Python dependencies
+cd backend
+python -m venv venv
+venv\Scripts\activate          # On Windows
+# source venv/bin/activate     # On Mac/Linux
+pip install -r requirements.txt
+
+# 4. Start backend (Terminal 1 - keep running)
+python app.py
+
+# 5. Start frontend (Terminal 2 - keep running)
+cd ../frontend
+python -m http.server 8000
+
+# 6. Open browser
+# Navigate to http://localhost:8000
+```
+
+That's it! The app should now be running with the backend on port 5000 and frontend on port 8000.
+
 ## 🌟 Features
 
 - **Image Analysis**: Upload a floor plan image and AI extracts furniture, doors, and windows
@@ -91,6 +122,31 @@ A web application that transforms 2D floor plan images into interactive 3D room 
 
 3. **Open your browser**:
    - Navigate to `http://localhost:8000` (or the port shown by your server)
+
+## 🔄 Running the App (After Setup)
+
+Once you've completed the initial setup, you only need to start the servers:
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+venv\Scripts\activate          # On Windows
+# source venv/bin/activate     # On Mac/Linux
+python app.py
+```
+
+**Terminal 2 - Frontend:**
+```bash
+cd frontend
+python -m http.server 8000
+```
+
+**Browser:**
+```
+http://localhost:8000
+```
+
+**To Stop:** Press `Ctrl + C` in both terminal windows.
 
 ## 📖 Usage
 
